@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -38,8 +43,30 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
+      - name: Rename APK for Release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk teyvat-english-notes.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: teyvat-english-notes-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: teyvat-english-notes.apk
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 提瓦特英语手账 ${{ github.ref_name }}
+          body: |
+            ## 下载安装
+            请下载下方附件 `teyvat-english-notes.apk`，发送到 Android 手机点击安装即可。
+
+            ## 本版本包含
+            - 护眼乳白色极简界面（PC 三栏 + Android 底部导航两套独立布局）
+            - 默认按日期归档 + 多级嵌套自定义笔记本
+            - 双轨翻译（手动翻译 + 规则化 AI 翻译，永不覆盖手动翻译）
+            - 豆包整理模板复制 & 剪贴板 JSON 批量导入
+            - 每日记忆背诵（可选范围/数量/类型，选认识或不认识均跳转详情页）
+            - PC 端置顶速记小窗（支持保存到自建目录）与透明度调节
+            - 无服务器 JSON/Markdown 导出与合并同步
+          files: teyvat-english-notes.apk
