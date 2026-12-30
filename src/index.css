@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF8F3;
+  --color-cream-soft: #F2EDE3;
+  --color-cream-border: #EAE5DA;
+  --color-ink: #2E2B26;
+  --color-ink-muted: #7A7368;
+  --color-gold: #B88A44;
+  --color-gold-soft: #F5ECD9;
+  --color-moss: #4E7A5B;
+  --color-moss-soft: #EBF3ED;
+  --color-clay: #B35C44;
+  --color-clay-soft: #F8ECE8;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: #FAF8F3;
+  color: #2E2B26;
+}
+
+/* 细腻的乳白风格滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DDD5C7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C7BBA7;
+}
+
+/* 移动端底部安全区 */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

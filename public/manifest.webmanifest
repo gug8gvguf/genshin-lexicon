@@ -1,0 +1,18 @@
+{
+  "name": "提瓦特英语手账 · 原神英语学习笔记",
+  "short_name": "提瓦特手账",
+  "description": "搭配豆包屏幕共享使用的原神英语学习笔记、规则化翻译与背诵工具",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
